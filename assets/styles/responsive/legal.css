@@ -1,18 +1,56 @@
-/* legal — adaptations regroupées, proposition à vérifier après application. */
+/* Mobile first : styles de base pour les petits écrans. */
+
+.hero_title_legal {
+    margin-top: 25vh;
+}
+
+.legal {
+    margin-top: 50px;
+    margin-right: 100px;
+    margin-bottom: 50px;
+    margin-left: 100px;
+    width: auto;
+    margin-inline-start: var(--marge-page);
+    margin-inline-end: var(--marge-page);
+}
+
+.legal_text {
+    margin-bottom: 30px;
+}
+
+.legal_text h4 {
+    text-shadow: none;
+    font-weight: 500;
+}
+
+.legal_text li {
+    font-family: "Roboto";
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    font-size: 14px;
+    line-height: 1.75;
+    margin-left: 40px;
+}
+
+.legal_text p {
+    text-align: justify;
+}
+
+
+/* Écrans plus larges : (min-width: 1200px). */
+@media (min-width: 1200px) {
+    .legal {
+        width: revert;
+        margin-inline-start: 100px;
+        margin-inline-end: 100px;
+    }
+}
+
+/* Écrans plus larges : (width > 1440px). */
 @media (width > 1440px) {
-.legal {
+    .legal {
         width: 77.5rem;
-        margin-inline: auto;
+        margin-inline-start: auto;
+        margin-inline-end: auto;
     }
-
 }
-
-@media (width < 1200px) {
-.legal {
-        width: auto;
-        margin-inline: var(--marge-page);
-    }
-
-}
-
-

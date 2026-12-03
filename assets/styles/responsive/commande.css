@@ -1,46 +1,604 @@
-/* commande — adaptations regroupées, proposition à vérifier après application. */
+/* Mobile first : styles de base pour les petits écrans. */
+
+main h1 {
+    font-size: 25px;
+    margin-top: 10vh;
+    margin-right: 5%;
+    margin-bottom: 2vh;
+    margin-left: 5%;
+    letter-spacing: 1px;
+    text-shadow: none;
+    font-family: "Roboto";
+    font-weight: 500;
+    color: #252424;
+}
+
+.recap_commande {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+    column-gap: 2rem;
+    min-height: 0;
+    margin-top: 3rem;
+    margin-right: var(--marge-page);
+    margin-bottom: 3rem;
+    margin-left: var(--marge-page);
+}
+
+.commande_left_content {
+    display: flex;
+    flex-direction: column;
+}
+
+.commande_left_content h3 {
+    font-weight: 700;
+    margin-bottom: 4vh;
+}
+
+.commande_right_prix h3 {
+    font-weight: 700;
+    margin-bottom: 4vh;
+}
+
+.sticky {
+    position: sticky;
+    top: 3vh;
+}
+
+.panier {
+    border: 1px solid #2524244b;
+    background-color: #f7e0c473;
+    border-radius: 5px;
+    padding-top: 4vh;
+    padding-right: 2vw;
+    padding-bottom: 4vh;
+    padding-left: 2vw;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    row-gap: 2vh;
+    column-gap: 2vh;
+}
+
+.livraison {
+    border: 1px solid #2524244b;
+    background-color: #f7e0c473;
+    border-radius: 5px;
+    padding-top: 4vh;
+    padding-right: 2vw;
+    padding-bottom: 4vh;
+    padding-left: 2vw;
+    display: flex;
+    flex-direction: column;
+    row-gap: 6vh;
+    column-gap: 6vh;
+}
+
+.materiel {
+    border: 1px solid #2524244b;
+    background-color: #f7e0c473;
+    border-radius: 5px;
+    padding-top: 4vh;
+    padding-right: 2vw;
+    padding-bottom: 4vh;
+    padding-left: 2vw;
+}
+
+.commande {
+    border: 1px solid #2524244b;
+    background-color: #f7e0c473;
+    border-radius: 5px;
+    padding-top: 4vh;
+    padding-right: 2vw;
+    padding-bottom: 4vh;
+    padding-left: 2vw;
+}
+
+.btn_remove {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+#menu_nom {
+    text-transform: uppercase;
+}
+
+.panier span {
+    font-size: 12px;
+    color: #252424be;
+}
+
+.panier_content_menu {
+    margin-bottom: 4vh;
+}
+
+.panier_content {
+    display: flex;
+    align-items: center;
+    row-gap: 0.5vw;
+    column-gap: 0.5vw;
+}
+
+.panier_content_nbre {
+    margin-top: 4vh;
+}
+
+#nbre_min_p {
+    color: red;
+    font-weight: 450;
+}
+
+#erreur_date {
+    color: red;
+    font-weight: 450;
+}
+
+#erreur_livraison {
+    color: red;
+    font-weight: 450;
+}
+
+.panier_content input {
+    width: 3.5rem;
+}
+
+.panier_content img {
+    height: 1rem;
+}
+
+.stock_disponible {
+    padding-top: 1px;
+    padding-right: 5px;
+    padding-bottom: 1px;
+    padding-left: 5px;
+    border-radius: 5px;
+    background-color: rgba(7, 179, 7, 0.685);
+}
+
+.stock_indisponible {
+    padding-top: 1px;
+    padding-right: 5px;
+    padding-bottom: 1px;
+    padding-left: 5px;
+    border-radius: 5px;
+    background-color: red;
+}
+
+.panier_else {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 4vh;
+    column-gap: 4vh;
+}
+
+.td_left {
+    font-family: "Roboto";
+    letter-spacing: 0.3px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #252424;
+}
+
+.td_right {
+    font-family: "Roboto";
+    letter-spacing: 0.3px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #252424;
+    text-align: right;
+    font-weight: 450;
+}
+
+.livraison_content {
+    display: flex;
+    align-items: center;
+    row-gap: 0.5vw;
+    column-gap: 0.5vw;
+}
+
+.livraison_adresse_modifiee {
+    display: none;
+}
+
+.livraison_nouvelle_adresse {
+    display: none;
+}
+
+.livraison_adresse_modifiee p {
+    margin-bottom: 2vh;
+}
+
+.livraison_adresse_modifiee form {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2vh;
+    column-gap: 2vh;
+    font-size: 14px;
+    line-height: 1.75;
+    font-family: "Roboto";
+    font-weight: 350;
+    letter-spacing: 0.3px;
+    color: #252424;
+}
+
+.livraison_prix li {
+    font-size: 14px;
+    line-height: 1.75;
+    font-family: "Roboto";
+    font-weight: 350;
+    letter-spacing: 0.3px;
+    color: #252424;
+    margin-left: 2vw;
+}
+
+#btn_retry_livraison {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #DAA481;
+    color: white;
+    border: 2px solid transparent;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    transition: 0.2s ease;
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    text-decoration: none;
+    border-radius: 10px;
+    width: fit-content;
+}
+
+.livraison_adresse_modifiee form button {
+    padding-top: 5px;
+    padding-right: 10px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+}
+
+.commande_left hr {
+    margin-top: 8vh;
+    margin-right: 0;
+    margin-bottom: 8vh;
+    margin-left: 0;
+}
+
+.commande_checkbox {
+    display: flex;
+    align-items: center;
+    row-gap: 1vw;
+    column-gap: 1vw;
+    margin-top: 4vh;
+}
+
+.materiel_radio {
+    display: flex;
+    row-gap: 1vw;
+    column-gap: 1vw;
+    align-items: center;
+}
+
+.materiel_content {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2vh;
+    column-gap: 2vh;
+    margin-bottom: 4vh;
+}
+
+.commande_right a {
+    width: 100%;
+    height: 2.5rem;
+    margin-top: 5vh;
+}
+
+.commande_right_prix {
+    background-color: #F7E0C4;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+    padding-top: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+}
+
+.commande_right_prix table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0 4vh;
+}
+
+.commande_right_prix td {
+    border-bottom: 1px solid #aaa;
+    padding-top: 15px;
+    padding-right: 0;
+    padding-bottom: 15px;
+    padding-left: 0;
+}
+
+.commande_right_prix tr:last-child td {
+    border-bottom: none;
+}
+
+#btn_valider_commande {
+    width: 100%;
+    margin-top: 4vh;
+}
+
+#btn_valider_commande:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.success {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+    margin-right: var(--marge-page);
+    margin-bottom: 3rem;
+    margin-left: var(--marge-page);
+    min-height: 0;
+}
+
+.success_content {
+    text-align: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#caddie {
+    position: relative;
+}
+
+#caddie-plein {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #4caf50;
+    color: white;
+    border: 2px solid white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.materiel_radio input:focus {
+    border-top-color: none;
+    border-right-color: none;
+    border-bottom-color: none;
+    border-left-color: none;
+    box-shadow: none;
+}
+
+.commande_checkbox input:focus {
+    border-top-color: none;
+    border-right-color: none;
+    border-bottom-color: none;
+    border-left-color: none;
+    box-shadow: none;
+}
+
 .recap_commande > * {
     min-width: 0;
 }
 
-@media (width < 768px) {
-.recap_commande {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
 .commande_right .sticky {
-        position: static;
-    }
+    position: static;
+}
 
+.recap_commande .panier {
+    padding-top: 1.5rem;
+    padding-right: 1.5rem;
+    padding-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.recap_commande .livraison {
+    padding-top: 1.5rem;
+    padding-right: 1.5rem;
+    padding-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.recap_commande .materiel {
+    padding-top: 1.5rem;
+    padding-right: 1.5rem;
+    padding-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.recap_commande .commande {
+    padding-top: 1.5rem;
+    padding-right: 1.5rem;
+    padding-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.recap_commande .livraison_content {
+    flex-wrap: wrap;
+    row-gap: .5rem;
+    column-gap: .5rem;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.recap_commande .livraison_content input {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    font-size: 1rem;
+}
+
+.recap_commande .commande_checkbox {
+    row-gap: .75rem;
+    column-gap: .75rem;
+    align-items: flex-start;
+}
+
+.recap_commande .materiel_radio {
+    row-gap: .75rem;
+    column-gap: .75rem;
+    align-items: flex-start;
+}
+
+.recap_commande .panier_content {
+    flex-wrap: wrap;
+    row-gap: .5rem;
+    column-gap: .5rem;
+}
+
+.recap_commande .panier_content_menu {
+    padding-right: 2rem;
+}
+
+.recap_commande .commande_right_prix {
+    padding-top: 1.5rem;
+    padding-right: 1.5rem;
+    padding-bottom: 1.5rem;
+    padding-left: 1.5rem;
 }
 
 
-/* Récapitulatif : garder une largeur de lecture utile sur tablette. */
-@media (width < 1200px) {
+/* Écrans plus larges : (min-width: 768px). */
+@media (min-width: 768px) {
+    .success {
+        margin-top: 10vh;
+        min-height: 60vh;
+        margin-right: revert;
+        margin-bottom: revert;
+        margin-left: revert;
+    }
+
+    .recap_commande .livraison_content {
+        flex-direction: revert;
+        align-items: center;
+    }
+
+    .recap_commande .livraison_content input {
+        width: revert;
+        font-size: revert;
+    }
+
+    .recap_commande .panier_content {
+        flex-wrap: revert;
+        row-gap: 0.5vw;
+        column-gap: 0.5vw;
+    }
+
+    .recap_commande .panier_content_menu {
+        padding-right: 0px;
+    }
+
+    .recap_commande .commande_right_prix {
+        padding-top: 2rem;
+        padding-right: 2rem;
+        padding-bottom: 2rem;
+        padding-left: 2rem;
+    }
+
+    .success_content {
+        min-width: revert;
+        overflow-wrap: revert;
+    }
+}
+
+/* Écrans plus larges : (min-width: 1200px). */
+@media (min-width: 1200px) {
     .recap_commande {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 2rem;
-        min-height: 0;
-        margin: 3rem var(--marge-page);
+        min-height: 90vh;
+        grid-template-columns: 2fr 1fr;
+        row-gap: 5%;
+        column-gap: 5%;
+        margin-top: 8vh;
+        margin-right: 5%;
+        margin-bottom: 15vh;
+        margin-left: 5%;
     }
-    .commande_right .sticky { position: static; }
-    .commande_right_prix { min-height: 0; padding: 2rem; }
-    .recap_commande .panier,
-    .recap_commande .livraison,
-    .recap_commande .materiel,
-    .recap_commande .commande { padding: 1.5rem; }
-    .recap_commande .livraison_content { flex-wrap: wrap; gap: .5rem; }
-    .recap_commande .livraison_content input { min-width: 0; max-width: 100%; }
-    .recap_commande .commande_checkbox,
-    .recap_commande .materiel_radio { gap: .75rem; align-items: flex-start; }
-}
-@media (width < 768px) {
-    .recap_commande .livraison_content { flex-direction: column; align-items: stretch; }
-    .recap_commande .livraison_content input { width: 100%; font-size: 1rem; }
-    .recap_commande .panier_content { flex-wrap: wrap; gap: .5rem; }
-    .recap_commande .panier_content_menu { padding-right: 2rem; }
-    .recap_commande .commande_right_prix { padding: 1.5rem; }
-    .success { margin: 3rem var(--marge-page); min-height: 0; }
-    .success_content { min-width: 0; overflow-wrap: anywhere; }
-}
 
+    .commande_right_prix {
+        padding-top: 6vh;
+        padding-right: 3vw;
+        padding-bottom: 6vh;
+        padding-left: 3vw;
+        min-height: 60vh;
+    }
+
+    .commande_right .sticky {
+        position: sticky;
+    }
+
+    .recap_commande .panier {
+        padding-top: 4vh;
+        padding-right: 2vw;
+        padding-bottom: 4vh;
+        padding-left: 2vw;
+    }
+
+    .recap_commande .livraison {
+        padding-top: 4vh;
+        padding-right: 2vw;
+        padding-bottom: 4vh;
+        padding-left: 2vw;
+    }
+
+    .recap_commande .materiel {
+        padding-top: 4vh;
+        padding-right: 2vw;
+        padding-bottom: 4vh;
+        padding-left: 2vw;
+    }
+
+    .recap_commande .commande {
+        padding-top: 4vh;
+        padding-right: 2vw;
+        padding-bottom: 4vh;
+        padding-left: 2vw;
+    }
+
+    .recap_commande .livraison_content {
+        flex-wrap: revert;
+        row-gap: 0.5vw;
+        column-gap: 0.5vw;
+    }
+
+    .recap_commande .livraison_content input {
+        min-width: revert;
+        max-width: revert;
+    }
+
+    .recap_commande .commande_checkbox {
+        row-gap: 1vw;
+        column-gap: 1vw;
+        align-items: center;
+    }
+
+    .recap_commande .materiel_radio {
+        row-gap: 1vw;
+        column-gap: 1vw;
+        align-items: center;
+    }
+
+    .recap_commande .commande_right_prix {
+        padding-top: 6vh;
+        padding-right: 3vw;
+        padding-bottom: 6vh;
+        padding-left: 3vw;
+    }
+}

@@ -1,29 +1,57 @@
-/* avis_commande — adaptations regroupées, proposition à vérifier après application. */
+/* Mobile first : styles de base pour les petits écrans. */
 
-/* Formulaire de dépôt d'avis, distinct du carrousel de l'accueil. */
 .avisCommande {
+    display: flex;
+    justify-content: center;
     min-height: 0;
-    margin: 3rem var(--marge-page);
+    margin-top: 3rem;
+    margin-right: var(--marge-page);
+    margin-bottom: 3rem;
+    margin-left: var(--marge-page);
 }
+
 .avisCommande form {
     width: min(100%, 36rem);
     min-width: 0;
 }
-.avisCommande .data input,
-.avisCommande .data select,
+
+.avisCommande .data input {
+    width: 100%;
+    min-width: 0;
+    font-size: 1rem;
+}
+
+.avisCommande .data select {
+    width: 100%;
+    min-width: 0;
+    font-size: 1rem;
+}
+
 .avisCommande .data textarea {
     width: 100%;
     min-width: 0;
     font-size: 1rem;
 }
+
 .avisCommande .data textarea.input {
     height: auto;
     min-height: 10rem;
-    padding: .75rem;
+    padding-top: .75rem;
+    padding-right: .75rem;
+    padding-bottom: .75rem;
+    padding-left: .75rem;
     resize: vertical;
 }
-.avisCommande button { min-height: 2.75rem; }
-@media (width < 768px) {
-    .avisCommande button { width: 100%; }
+
+.avisCommande button {
+    min-height: 2.75rem;
+    width: 100%;
 }
 
+
+/* Écrans plus larges : (min-width: 768px). */
+@media (min-width: 768px) {
+    .avisCommande button {
+        width: revert;
+    }
+}

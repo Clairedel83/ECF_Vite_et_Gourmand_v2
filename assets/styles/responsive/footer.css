@@ -1,24 +1,118 @@
-/* footer — adaptations regroupées, proposition à vérifier après application. */
-@media (width < 768px) {
-.contact_footer_text a {
-        overflow-wrap: anywhere;
-    }
+/* Mobile first : styles de base pour les petits écrans. */
 
+footer {
+    background-color: #DAA481;
+    color: white;
+}
+
+.footer_top {
+    justify-content: space-between;
+    margin-top: 0;
+    margin-right: 150px;
+    margin-bottom: 0;
+    margin-left: 150px;
+    padding-top: 8vh;
+    padding-right: 0;
+    padding-bottom: 8vh;
+    padding-left: 0;
+    padding-block-start: clamp(3rem, 5vw, 5rem);
+    padding-block-end: clamp(3rem, 5vw, 5rem);
+    display: grid;
+    row-gap: 2rem;
+    column-gap: 2rem;
+    width: auto;
+    margin-inline-start: var(--marge-page);
+    margin-inline-end: var(--marge-page);
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.logo_footer {
+    height: 150px;
+}
+
+.logos_social {
+    display: flex;
+    row-gap: 20px;
+    column-gap: 20px;
+}
+
+.contact_footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    row-gap: 4vh;
+    column-gap: 4vh;
+}
+
+.contact_footer_text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.contact_footer_text a {
+    color: white;
+    font-size: 14px;
+    line-height: 1.75;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    overflow-wrap: anywhere;
+}
+
+.about {
+    display: flex;
+    flex-direction: column;
+    font-weight: 300;
+}
+
+.about a {
+    text-decoration: none;
+    color: white;
+    font-family: "Roboto";
+    letter-spacing: 0.3px;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.about a:hover {
+    text-decoration: underline;
+}
+
+.footer_bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0;
+    margin-right: 150px;
+    margin-bottom: 0;
+    margin-left: 150px;
+    row-gap: 1rem;
+    column-gap: 1rem;
+    padding-bottom: 1rem;
+    text-align: center;
+    width: auto;
+    margin-inline-start: var(--marge-page);
+    margin-inline-end: var(--marge-page);
+}
+
+.line {
+    border-top: 1px solid white;
+    width: 100%;
 }
 
 .footer_top > * {
     min-width: 0;
 }
 
-.footer_top {
-    padding-block: clamp(3rem, 5vw, 5rem);
-}
-
 .footer_top .contact_footer {
-    gap: 2rem;
+    row-gap: 2rem;
+    column-gap: 2rem;
 }
 
-.footer_top a,
+.footer_top a {
+    overflow-wrap: anywhere;
+}
+
 .footer_bottom p {
     overflow-wrap: anywhere;
 }
@@ -28,48 +122,52 @@
     object-fit: contain;
 }
 
-.footer_bottom {
-    gap: 1rem;
-    padding-bottom: 1rem;
-    text-align: center;
-}
-
-@media (width > 1440px) {
-.footer_top,
-.footer_bottom {
-        width: 71.25rem;
-        margin-inline: auto;
-    }
-
-}
-
-@media (width < 1200px) {
-.footer_top {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-}
-
-}
-
-@media (width < 1200px) {
-.footer_top,
-.footer_bottom {
-        width: auto;
-        margin-inline: var(--marge-page);
-    }
-
-}
-
-@media (width < 768px) {
-.footer_top {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
 .footer_top > :first-child {
-        justify-self: center;
-    }
-
+    justify-self: center;
 }
 
 
+/* Écrans plus larges : (min-width: 768px). */
+@media (min-width: 768px) {
+    .footer_top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer_top > :first-child {
+        justify-self: revert;
+    }
+}
+
+/* Écrans plus larges : (min-width: 1200px). */
+@media (min-width: 1200px) {
+    .footer_top {
+        display: flex;
+        grid-template-columns: revert;
+        row-gap: revert;
+        column-gap: revert;
+        width: revert;
+        margin-inline-start: 150px;
+        margin-inline-end: 150px;
+    }
+
+    .footer_bottom {
+        width: revert;
+        margin-inline-start: 150px;
+        margin-inline-end: 150px;
+    }
+}
+
+/* Écrans plus larges : (width > 1440px). */
+@media (width > 1440px) {
+    .footer_top {
+        width: 71.25rem;
+        margin-inline-start: auto;
+        margin-inline-end: auto;
+    }
+
+    .footer_bottom {
+        width: 71.25rem;
+        margin-inline-start: auto;
+        margin-inline-end: auto;
+    }
+}
