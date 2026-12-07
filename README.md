@@ -8,9 +8,9 @@ Vite & Gourmand est une entreprise de restauration située à Bordeaux depuis 25
 
 ## Liens
 - Application déployée : https://vite-gourmand.claire-delmau.fr/
-Les identifiants sont disponibles dans la documentation (cf dossier de rendu de l'ECF).
+Les identifiants sont disponibles dans la documentation.
 - Gestion de projet : https://trello.com/b/i7f7NKVa/vite-gourmand
-- Livrables (charte graphique, copie ECF, documentation technique, gestion de projet, manuel d'utilisation, export SQL de la BDD) : https://drive.google.com/drive/folders/1ntFZfuAD4Cl80xBsnG_FO6uRKOrUsgEW?usp=sharing
+- Livrable (manuel d'utilisation) : https://drive.google.com/drive/folders/1ntFZfuAD4Cl80xBsnG_FO6uRKOrUsgEW?usp=sharing
 
 
 ## Technologies
@@ -99,3 +99,71 @@ docker compose --env-file .env.local down
 ```
 
 Les données sont conservées dans les volumes Docker.
+
+
+## Script SQL
+Les exemples suivants illustrent la création de la base et l’insertion de données en SQL.
+
+### Création de la base de données
+
+```sql
+CREATE DATABASE `vite_et_gourmand`
+    DEFAULT CHARACTER SET utf8mb4;
+
+USE `vite_et_gourmand`;
+```
+
+### Insertion de deux utilisateurs de démonstration
+
+Cet exemple suppose que les tables `user` et `role` existent déjà et que la table `role` contient une ligne dont le code est `ROLE_USER`.
+Les mots de passe sont représentés par des hachages.
+Ces exemples sont disponibles en annexe du dossier projet. 
+
+```sql
+INSERT INTO `user` (
+    email,
+    password,
+    nom,
+    prenom,
+    telephone,
+    ville,
+    adresse_postale,
+    complement_adresse,
+    code_postal,
+    role_id,
+    token,
+    token_expire_date,
+    is_active
+)
+VALUES
+(
+    'alice.demo@example.com',
+    '$2y$10$bIYhPg2S/FfBNbEYUBNcbOo0EJrzUHrcntvNQkCmu2x7ha.vBQbny',
+    'Martin',
+    'Alice',
+    '0600000001',
+    'Bordeaux',
+    '10 rue Exemple',
+    NULL,
+    '33000',
+    (SELECT id FROM `role` WHERE code = 'ROLE_USER' LIMIT 1),
+    NULL,
+    NULL,
+    1
+),
+(
+    'lucas.demo@example.com',
+    '$2y$10$bIYhPg2S/FfBNbEYUBNcbOo0EJrzUHrcntvNQkCmu2x7ha.vBQbny',
+    'Durand',
+    'Lucas',
+    '0600000002',
+    'Bordeaux',
+    '20 rue Exemple',
+    'Appartement 2',
+    '33000',
+    (SELECT id FROM `role` WHERE code = 'ROLE_USER' LIMIT 1),
+    NULL,
+    NULL,
+    1
+);
+```
