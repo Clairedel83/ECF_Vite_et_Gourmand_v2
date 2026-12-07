@@ -1,92 +1,325 @@
-/* contact — adaptations regroupées, proposition à vérifier après application. */
-@media (width < 1200px) {
-.contact {
-        flex-direction: column;
-        gap: 32px;
-        margin-block: var(--espace-section);
-    }
+/* Mobile first : styles de base pour les petits écrans. */
 
-.contact_visuel,
-.formulaire_contact {
-        width: min(720px, calc(100% - 2 * var(--marge-page)));
-        height: auto;
-    }
+.contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 100px;
+    margin-right: 0;
+    margin-bottom: 100px;
+    margin-left: 0;
+    min-height: 70vh;
+    flex-direction: column;
+    row-gap: 32px;
+    column-gap: 32px;
+    margin-block-start: var(--espace-section);
+    margin-block-end: var(--espace-section);
+}
+
+.contact_visuel {
+    position: relative;
+    box-shadow: 1px 6px 10px rgba(0, 0, 0, 0.10),
+        -1px -2px 10px rgba(0, 0, 0, 0.25);
+    color: white;
+    border-radius: 15px;
+    width: min(720px, calc(100% - 2 * var(--marge-page)));
+    height: auto;
+}
+
+.beige_container {
+    position: absolute;
+    background-color: rgb(218, 164, 129, 0.9);
+    top: 5%;
+    bottom: 5%;
+    left: 10%;
+    width: 80%;
+    border-radius: 15px;
+    padding-top: 25px;
+    padding-right: 25px;
+    padding-bottom: 25px;
+    padding-left: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
 
 .contact_visuel_content {
-        height: auto;
-        padding: 20px;
-    }
-
-.contact_visuel .beige_container {
-        position: static;
-        width: 100%;
-        gap: 32px;
-    }
-
+    background-image: url(/images/contact_visuel.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: inherit;
+    height: auto;
+    padding-top: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    padding-left: 20px;
 }
 
-@media (width < 768px) {
+.contact_visuel_content_top h2 {
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 10px;
+    padding-left: 0;
+}
+
+.contact_visuel_content_top p {
+    padding-top: 10px;
+    font-weight: 400;
+}
+
+.formulaire {
+    height: 110vh;
+    border-radius: 15px;
+}
+
+.contact_visuel_content_bottom {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.7rem;
+    column-gap: 0.7rem;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    row-gap: 1rem;
+    column-gap: 1rem;
+}
+
+.icon p {
+    font-weight: 400;
+}
+
 .formulaire_contact {
-        padding: 24px 16px;
-    }
+    border: 1px solid transparent;
+    box-shadow: 1px 6px 10px rgba(0, 0, 0, 0.10),
+        -1px -2px 10px rgba(0, 0, 0, 0.25);
+    background-color: #F7E0C4;
+    align-items: center;
+    width: min(720px, calc(100% - 2 * var(--marge-page)));
+    height: auto;
+    padding-top: 24px;
+    padding-right: 16px;
+    padding-bottom: 24px;
+    padding-left: 16px;
+}
+
+.formulaire h5 {
+    margin-bottom: 20px;
+}
+
+.data {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 3vh;
+}
+
+.data label {
+    margin-bottom: 1.5vh;
+}
+
+textarea {
+    resize: none;
+    height: 10rem;
+    font-family: "Roboto";
+    border: 1px solid rgba(37, 36, 36, 0.5);
+    border-radius: 10px;
+    padding-left: 0.5rem;
+}
+
+.input {
+    border: 1px solid rgba(37, 36, 36, 0.5);
+    border-radius: 10px;
+    padding-left: 0.5rem;
+    height: 2.5rem;
+}
+
+input {
+    border: 1px solid rgba(37, 36, 36, 0.5);
+    border-radius: 10px;
+    padding-left: 0.5rem;
+    height: 2.5rem;
+}
+
+textarea::placeholder {
+    padding-top: 10px;
+}
+
+textarea:focus {
+    padding-top: 10px;
+    outline: none;
+    border-top-color: rgb(37, 36, 36);
+    border-right-color: rgb(37, 36, 36);
+    border-bottom-color: rgb(37, 36, 36);
+    border-left-color: rgb(37, 36, 36);
+    box-shadow: 0 0 0 3px rgba(37, 36, 36, 0.2);
+}
+
+.input:focus {
+    outline: none;
+    border-top-color: rgb(37, 36, 36);
+    border-right-color: rgb(37, 36, 36);
+    border-bottom-color: rgb(37, 36, 36);
+    border-left-color: rgb(37, 36, 36);
+    box-shadow: 0 0 0 3px rgba(37, 36, 36, 0.2);
+}
+
+input:focus {
+    outline: none;
+    border-top-color: rgb(37, 36, 36);
+    border-right-color: rgb(37, 36, 36);
+    border-bottom-color: rgb(37, 36, 36);
+    border-left-color: rgb(37, 36, 36);
+    box-shadow: 0 0 0 3px rgba(37, 36, 36, 0.2);
+}
+
+.input:focus::placeholder {
+    color: transparent;
+}
+
+input:focus::placeholder {
+    color: transparent;
+}
+
+textarea:focus::placeholder {
+    color: transparent;
+}
+
+.icon:focus {
+    outline: none;
+    border-top-color: rgb(37, 36, 36);
+    border-right-color: rgb(37, 36, 36);
+    border-bottom-color: rgb(37, 36, 36);
+    border-left-color: rgb(37, 36, 36);
+    box-shadow: 0 0 0 3px rgba(37, 36, 36, 0.2);
+    padding-left: 10px;
+    color: rgb(37, 36, 36);
+}
 
 .formulaire_contact button {
-        width: 100%;
-        min-height: 44px;
-    }
-
-.contact_visuel .beige_container {
-        padding: 20px 16px;
-    }
-
-.contact_visuel .icon {
-        flex-wrap: wrap;
-    }
-
-.contact_visuel a {
-        overflow-wrap: anywhere;
-    }
-
+    justify-self: center;
+    width: 100%;
+    min-height: 44px;
 }
 
-@media (width >= 1200px) {
-.contact {
+.contact_visuel .beige_container {
+    position: static;
+    width: 100%;
+    row-gap: 32px;
+    column-gap: 32px;
+    padding-top: 20px;
+    padding-right: 16px;
+    padding-bottom: 20px;
+    padding-left: 16px;
+}
+
+.contact_visuel .icon {
+    flex-wrap: wrap;
+}
+
+.contact_visuel a {
+    overflow-wrap: anywhere;
+}
+
+
+/* Écrans plus larges : (min-width: 768px). */
+@media (min-width: 768px) {
+    .formulaire_contact {
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-bottom: 30px;
+        padding-left: 30px;
+    }
+
+    .formulaire_contact button {
+        width: fit-content;
+        min-height: revert;
+    }
+
+    .contact_visuel .beige_container {
+        padding-top: 25px;
+        padding-right: 25px;
+        padding-bottom: 25px;
+        padding-left: 25px;
+    }
+
+    .contact_visuel .icon {
+        flex-wrap: revert;
+    }
+
+    .contact_visuel a {
+        overflow-wrap: revert;
+    }
+}
+
+/* Écrans plus larges : (min-width: 1200px). */
+@media (min-width: 1200px) {
+    .contact {
+        row-gap: 4vw;
+        column-gap: 4vw;
+        flex-direction: revert;
         min-height: 0;
-        margin-block: 6rem;
+        margin-block-start: 6rem;
+        margin-block-end: 6rem;
         align-items: stretch;
     }
 
-.contact .contact_visuel {
+    .contact_visuel_content {
+        height: 100%;
+        padding-top: 2rem;
+        padding-right: 2rem;
+        padding-bottom: 2rem;
+        padding-left: 2rem;
+    }
+
+    .contact_visuel {
+        height: 110vh;
+        width: 25%;
+    }
+
+    .contact_visuel .beige_container {
+        row-gap: 2rem;
+        column-gap: 2rem;
+        padding-top: 1.5rem;
+        padding-right: 1.5rem;
+        padding-bottom: 1.5rem;
+        padding-left: 1.5rem;
+    }
+
+    .contact .contact_visuel {
         height: auto;
     }
 
-.contact_visuel,
-.formulaire_contact {
-        width:25%;
+    .formulaire_contact {
+        width: 25%;
     }
 
-.contact .contact_visuel_content {
+    .contact .contact_visuel_content {
         height: 100%;
-        padding: 2rem;
+        padding-top: 2rem;
+        padding-right: 2rem;
+        padding-bottom: 2rem;
+        padding-left: 2rem;
     }
 
-.contact .beige_container {
+    .contact .beige_container {
         position: static;
         width: 100%;
         min-height: 30rem;
         height: 100%;
-        padding: 1.5rem;
-        gap: 2rem;
+        padding-top: 1.5rem;
+        padding-right: 1.5rem;
+        padding-bottom: 1.5rem;
+        padding-left: 1.5rem;
+        row-gap: 2rem;
+        column-gap: 2rem;
     }
 
-.contact .data {
+    .contact .data {
         margin-bottom: 1.5rem;
     }
 
-.contact .data label {
+    .contact .data label {
         margin-bottom: 0.5rem;
     }
-
 }
-
-
