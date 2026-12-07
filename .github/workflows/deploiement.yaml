@@ -1,0 +1,95 @@
+name: Deploiement de Vite et Gourmand
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploiement:
+    runs-on: ubuntu-latest
+
+    env:
+      VPS_HOST: ${{ vars.VPS_HOST }}
+      VPS_USER: ${{ vars.VPS_USER }}
+
+    steps:
+      - name: Preparer la connexion SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ vars.VPS_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/vite-gourmand-actions
+          chmod 600 ~/.ssh/vite-gourmand-actions
+
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Verifier la connexion au VPS
+        run: |
+          ssh -i ~/.ssh/vite-gourmand-actions \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            "$VPS_USER@$VPS_HOST" "whoami"
+      
+      - name: Sauvegarder MySQL
+        run: |
+          ssh -i ~/.ssh/vite-gourmand-actions \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            "$VPS_USER@$VPS_HOST" 'bash -se' <<'SAUVEGARDE'
+          cd "$HOME/ECF_Vite_et_Gourmand_v2"
+
+          umask 077
+          mkdir -p "$HOME/sauvegardes"
+          sauvegarde="$HOME/sauvegardes/ecf-avant-maj-$(date +%Y%m%d-%H%M%S).sql"
+
+          sudo -n docker compose --env-file .env.prod.local -f compose.prod.yaml \
+            exec -T database sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" exec mysqldump -u "$MYSQL_USER" --single-transaction --no-tablespaces --set-gtid-purged=OFF "$MYSQL_DATABASE"' \
+            </dev/null > "$sauvegarde"
+
+          test -s "$sauvegarde"
+          echo "Sauvegarde MySQL terminee."
+          SAUVEGARDE
+      
+      - name: Mettre a jour l'application
+        run: |
+          ssh -i ~/.ssh/vite-gourmand-actions \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            "$VPS_USER@$VPS_HOST" 'bash -se' <<'DEPLOIEMENT'
+          cd "$HOME/ECF_Vite_et_Gourmand_v2"
+
+          # Récupère les changements de main sans créer de commit de fusion.
+          git pull --ff-only origin main
+
+          # Construit l'image de production avec le nouveau code.
+          sudo -n docker compose --env-file .env.prod.local -f compose.prod.yaml \
+            build web </dev/null
+
+          # Applique les migrations avec la nouvelle image.
+          sudo -n docker compose --env-file .env.prod.local -f compose.prod.yaml \
+            run --rm -T --no-deps web \
+            php bin/console doctrine:migrations:migrate --no-interaction </dev/null
+
+          # Met à jour le conteneur web à partir de cette image.
+          sudo -n docker compose --env-file .env.prod.local -f compose.prod.yaml \
+            up -d --no-deps web </dev/null
+          DEPLOIEMENT
+      
+      - name: Verifier la reponse du site
+        run: |
+          curl --fail --silent --show-error --location \
+            --retry 5 --retry-delay 5 --max-time 20 \
+            --output /dev/null \
+            https://vite-gourmand.claire-delmau.fr/
